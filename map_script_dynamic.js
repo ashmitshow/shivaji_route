@@ -46,30 +46,25 @@ const deckgl = new deck.DeckGL({
   
     // hide the non-required layers
     onLoad: () => {
-    const map = deckgl.getMapboxMap();
-    if (!map) return;
-
-    // Wait for the specific 'styledata' event which confirms layers are accessible
-    map.on('styledata', () => {
+      const map = deckgl.getMapboxMap();
+      if (!map) return;
+      
+      map.on('style.load', () => {
         const style = map.getStyle();
         if (!style || !style.layers) return;
 
         style.layers.forEach(layer => {
-        // Tactical check: hide roads, labels, and points of interest
-        const isModern = ['road', 'label', 'poi', 'transit', 'structure'].some(
-            keyword => layer.id.toLowerCase().includes(keyword)
-        );
+          // Tactical check: hide roads, labels, and points of interest
+          const isModern = ['road', 'label', 'poi', 'transit', 'structure'].some(
+              keyword => layer.id.toLowerCase().includes(keyword)
+          );
 
-        if (isModern) {
-            map.setLayoutProperty(layer.id, 'visibility', 'none');
-        }
+          if (isModern) {
+              map.setLayoutProperty(layer.id, 'visibility', 'none');
+          }
         });
         if (map.getSource('terrainSource')) {
-    map.setTerrain({
-      'source': 'terrainSource',
-      'exaggeration': 5 // Default is 1. Increase to 2 or 3 to make mountains "pop"
-    });
-  }
+        }
     });
     },
 
@@ -98,6 +93,8 @@ function renderScene(sceneId,  currentTime) {
     'ACT-I': {longitude: 73.9, latitude: 18.2, zoom: 7, pitch: 30 },
     'ACT-Is2': {longitude: 73.9, latitude: 18.2, zoom: 7, pitch: 30 },
     'ACT-II': {longitude: 73.9, latitude: 18.7, zoom: 6, pitch: 45 },
+    'ACT-III': {longitude: 73.97, latitude: 18.277, zoom: 13, pitch: 60 },
+    'ACT-V': {longitude: 73.97, latitude: 18.277, zoom: 13, pitch: 60 },
   };
 
   // 2. Update the Camera (View State)
@@ -124,6 +121,6 @@ function renderScene(sceneId,  currentTime) {
 // expose functions
 window.advanceTime = advanceTime;
 
-const current_scene_id = "ACT-II"; 
+const current_scene_id = "ACT-VII"; 
 renderScene(current_scene_id, State.currentTime);
 
