@@ -94,7 +94,10 @@ function renderScene(sceneId,  currentTime) {
     'ACT-Is2': {longitude: 73.9, latitude: 18.2, zoom: 7, pitch: 30 },
     'ACT-II': {longitude: 73.9, latitude: 18.7, zoom: 6, pitch: 45 },
     'ACT-III': {longitude: 73.97, latitude: 18.277, zoom: 13, pitch: 60 },
+    'ACT-IV': {longitude: 73.97, latitude: 18.277, zoom: 13, pitch: 60 },
     'ACT-V': {longitude: 73.97, latitude: 18.277, zoom: 13, pitch: 60 },
+    'ACT-VII': {longitude: 73.97, latitude: 18.277, zoom: 13, pitch: 60 },
+    'ACT-IX': {longitude: 73.97, latitude: 18.277, zoom: 5, pitch: 20 },
   };
 
   // 2. Update the Camera (View State)
@@ -121,6 +124,6 @@ function renderScene(sceneId,  currentTime) {
 // expose functions
 window.advanceTime = advanceTime;
 
-const current_scene_id = "ACT-VII"; 
+const current_scene_id = "ACT-XII"; 
 renderScene(current_scene_id, State.currentTime);
 
